@@ -1,0 +1,8 @@
+import { useSyncExternalStore } from 'react'; import { calm } from './store'; import { flushSync } from 'react-dom';
+let route = location.hash.slice(1); const subs = new Set<() => void>();
+const lab = (r: string) => r.split('-')[0];
+addEventListener('hashchange', () => { const next = location.hash.slice(1), big = lab(next) !== lab(route), go = () => flushSync(() => { route = next; subs.forEach(f => f()); }); const d = document as any; if (big && d.startViewTransition && !calm()) d.startViewTransition(go); else go(); if (big) { scrollTo(0, 0); requestAnimationFrame(() => document.getElementById('main')?.focus({ preventScroll: true })); } });
+export const useRoute = () => useSyncExternalStore(f => { subs.add(f); return () => { subs.delete(f); }; }, () => route);
+export const go = (r: string) => { location.hash = r; };
+/** "atlas-hippocampus" has the page "atlas" and the rest "hippocampus". */
+export const split = (r: string): [string, string] => { const i = r.indexOf('-'); return i < 0 ? [r, ''] : [r.slice(0, i), r.slice(i + 1)]; };

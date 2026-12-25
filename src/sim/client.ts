@@ -1,0 +1,3 @@
+let n = 0;
+/** Runs slow models off the main thread. Calling stop() ends the worker at once. */
+export function work<T>(job: string, p: unknown, onRow?: (row: number, v: number[]) => void) { const id = ++n; let w: Worker | null = null; const promise = new Promise<T>((res, rej) => { w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }); w.onmessage = e => { const m = e.data; if (m.id !== id) return; if (m.error) rej(new Error(m.error)); else if (m.done) { res(m.v); w?.terminate(); } else onRow?.(m.row, m.v); }; w.onerror = () => rej(new Error('The simulation could not start in this browser.')); w.postMessage({ id, job, p }); }); return { promise, stop: () => w?.terminate() }; }
