@@ -18,7 +18,7 @@ export function useItems<T = unknown>(kind?: ItemKind): Item<T>[] { const l = us
 export const useItem = <T,>(id: string | null | undefined) => useItems<T>().find(i => i.id === id); export const useStatus = () => { useSyncExternalStore(sub, () => status + problem); return { status, problem }; };
 export { platform };
 export const usePlatform = () => useSyncExternalStore(onPlatform, platform);
-addEventListener?.('pagehide', () => { for (const i of pending.values()) platform().backend.put(i).catch(() => {}); });
+globalThis.addEventListener?.('pagehide', () => { for (const i of pending.values()) platform().backend.put(i).catch(() => {}); });
 /** Small per-viewer conveniences, such as the active trail. Safe when storage is blocked. */
 export const local = { get<T>(k: string, d: T): T { try { const v = localStorage.getItem('synaptik.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set(k: string, v: unknown) { try { localStorage.setItem('synaptik.' + k, JSON.stringify(v)); } catch { /* private window */ } } };
 export interface Settings { motion: 'auto' | 'less'; quality: 'auto' | 'light'; text: number; aiDaily: number; level: 'beginner' | 'student' | 'researcher' } export const DEFAULTS: Settings = { motion: 'auto', quality: 'auto', text: 100, aiDaily: 20, level: 'student' };
