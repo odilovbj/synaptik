@@ -1,0 +1,35 @@
+name: Tests
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r server/requirements-dev.txt
+      - run: npm run e2e
+  server:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: synaptik, POSTGRES_DB: synaptik, POSTGRES_PASSWORD: test }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r server/requirements-dev.txt brian2
+      - run: python -m pytest -q
+        working-directory: server
+        env: { TEST_DATABASE_URL: "postgresql://synaptik:test@127.0.0.1:5432/synaptik" }

@@ -1,0 +1,13 @@
+create table users (id uuid primary key default gen_random_uuid(), email text not null, name text not null check (length(name) between 1 and 80), password text not null, role text not null default 'member' check (role in ('member','curator','admin')), created timestamptz not null default now());
+create unique index users_email on users (lower(email));
+create table sessions (token bytea primary key, user_id uuid not null references users on delete cascade, created timestamptz not null default now(), expires timestamptz not null);
+create index sessions_user on sessions (user_id);
+create table items (user_id uuid not null references users on delete cascade, id text not null check (length(id) <= 120), kind text not null check (kind in ('trail','simulation','dataset','project','notebook','reference','session','annotation','progress','settings','notice','portfolio')), title text not null check (length(title) <= 1000), updated timestamptz not null, data jsonb not null, primary key (user_id, id));
+create table shared_trails (user_id uuid not null references users on delete cascade, id text not null, title text not null, data jsonb not null, at timestamptz not null default now(), primary key (user_id, id));
+create table groups (id uuid primary key default gen_random_uuid(), name text not null check (length(name) between 1 and 80), created timestamptz not null default now());
+create table group_members (group_id uuid not null references groups on delete cascade, user_id uuid not null references users on delete cascade, role text not null check (role in ('owner','editor','reader')), primary key (group_id, user_id));
+create table group_trails (group_id uuid not null references groups on delete cascade, id text not null, title text not null, data jsonb not null, rev int not null default 1, saved_by uuid references users on delete set null, updated timestamptz not null default now(), primary key (group_id, id));
+create table ai_use (day date not null, user_id uuid not null references users on delete cascade, requests int not null default 0, tokens bigint not null default 0, primary key (day, user_id));
+create table attempts (key text not null, at timestamptz not null default now());
+create index attempts_key on attempts (key, at);
+create table literature_cache (q text primary key, at timestamptz not null default now(), data jsonb not null);
