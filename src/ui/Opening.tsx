@@ -1,0 +1,3 @@
+import type { ReactNode } from 'react';
+/** The first thing a person sees in a room: its name, what it is for, and something alive behind it. */
+export const Opening = ({ title, lead, art, side, low, children }: { title: ReactNode; lead?: ReactNode; art?: ReactNode; side?: ReactNode; low?: boolean; children?: ReactNode }) => <header className={'opening' + (low ? ' low' : '') + (art ? ' has-art' : '')}>{art && <div className="art">{art}</div>}<div className="open-in"><div className="open-t"><h1>{title}</h1>{lead && <div className="lead">{lead}</div>}{children}</div>{side && <div className="open-side">{side}</div>}</div></header>;
