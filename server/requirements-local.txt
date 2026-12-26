@@ -1,0 +1,3 @@
+-r requirements.txt
+# A small PostgreSQL that runs inside the project, for Windows, macOS and Linux
+pixeltable-pgserver>=0.7
