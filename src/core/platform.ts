@@ -62,5 +62,5 @@ let aiOn = false;
 let state: Platform = base; const subs = new Set<() => void>(); export const platform = () => state; export const onPlatform = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
 export const setPlatform = (p: Partial<Platform>) => { state = { ...state, ...p }; subs.forEach(f => f()); };
 export async function startPlatform() { if (typeof g.claude?.use === 'function') { setPlatform({ mode: 'claude' }); try { await claudePlatform(setPlatform); } catch { setPlatform({ ready: true }); } return; }
-  if (/^https?:$/.test(location.protocol)) { const h = await timeout(fetch('./api/health').then(r => r.ok && /json/.test(r.headers.get('content-type') ?? '') ? r.json() : null), 4000, null); if (h?.service === 'synaptik') { try { await serverPlatform(setPlatform, h); return; } catch { /* fall back to this device */ } } }
+  if (/^https?:$/.test(location.protocol) && !/\.github\.io$/.test(location.hostname)) { /* GitHub Pages has no server */ const h = await timeout(fetch('./api/health').then(r => r.ok && /json/.test(r.headers.get('content-type') ?? '') ? r.json() : null), 4000, null); if (h?.service === 'synaptik') { try { await serverPlatform(setPlatform, h); return; } catch { /* fall back to this device */ } } }
   setPlatform({ ready: true, literature: pubmedDirect }); }

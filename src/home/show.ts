@@ -12,6 +12,7 @@ export const show = {
   parts: 0, burst: 0, // the atlas parts, and how far apart they float
   globe: 0, lon: -30, lat: 18, near: 0, uz: 0,
   dust: 1, dim: 1,
+  push: 0,       // how far the camera still has to come forward after the opening
   px: 0, py: 0,  // pointer, eased
 };
 export type Show = typeof show;

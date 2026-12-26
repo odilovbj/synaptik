@@ -1,10 +1,23 @@
-# Synaptik
+<p align="center"><img src="brand/synaptik-icon.png" width="150" alt="Synaptik logo: two neurons with five transmitters between them"></p>
 
-An open laboratory for the brain. Explore. Simulate. Discover.
+<h1 align="center">Synaptik</h1>
 
-One app with six laboratories: Brain Atlas, Neural Simulator, Discovery, Research, NeuroMap Uzbekistan and Academy. Research Trails join them, so one question can be followed from anatomy, to a model, to evidence, to people.
+<p align="center">An open laboratory for the brain. Explore. Simulate. Discover.<br><a href="https://odilovbj.github.io/synaptik/"><b>Open the website</b></a></p>
+
+![The Synaptik homepage](docs/pictures/home.jpg)
+
+One app with six laboratories: Atlas, Simulator, Discovery, Research, NeuroMap Uzbekistan and Academy. Research Trails join them, so one question can be followed from anatomy, to a model, to evidence, to people.
+
+| | |
+|---|---|
+| ![Connections inside the brain](docs/pictures/inside.jpg) | ![The Atlas, taken apart](docs/pictures/atlas.jpg) |
+| ![A live model neuron](docs/pictures/simulator.jpg) | ![Uzbekistan and its evidence](docs/pictures/neuromap.jpg) |
 
 Synaptik is for learning and research planning. It does not diagnose and gives no treatment advice.
+
+## The website
+
+https://odilovbj.github.io/synaptik/ is built from this repository on every push to `main` (`.github/workflows/pages.yml`). It is a static site: all laboratories, simulations, statistics, lessons and PubMed search work, and your work stays in your browser. Accounts, groups, sharing and AI need the server below.
 
 ## Try it on your computer (Windows, macOS or Linux)
 
@@ -56,8 +69,10 @@ Open https://localhost. AI stays off until you add `ANTHROPIC_API_KEY` and `AI_M
 | `src/labs`, `src/ui` | The laboratories and shared parts |
 | `server` | FastAPI server and database migrations |
 | `scripts` | Asset building, backup and restore |
+| `src/home` | The homepage film and the opening animation |
+| `brand` | The logo as SVG and PNG |
 | `docs` | Architecture, validation, data, deployment, roadmap |
 
 ## Licences
 
-Code: Apache 2.0. Original content: CC BY 4.0. Data and models from others keep their own terms: see docs/DATA_AND_LICENCES.md.
+Code: Apache 2.0. Original content: CC BY 4.0. The Synaptik name and logo (`brand`, `src/ui/Logo.tsx`, `public/icons`) are not covered by these licences: please do not use them for another product. Data and models from others keep their own terms: see docs/DATA_AND_LICENCES.md.
