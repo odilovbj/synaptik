@@ -1,0 +1,5 @@
+// node scripts/look.mjs <outdir> <width>x<height>[,full] route[@ms] ...   photographs pages of the built site on port 4173
+import { chromium } from '@playwright/test'; const [out, sz, ...R] = process.argv.slice(2), [size, full] = sz.split(','), [w, h] = size.split('x').map(Number);
+const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'] }); const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, hasTouch: w < 500 }), p = await c.newPage(); p.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0, 300)));
+await p.goto('http://127.0.0.1:4173/#help'); await p.waitForTimeout(900);
+for (const r of R) { const [k, ms] = r.split('@'); await p.evaluate(k => { location.hash = k; }, k); await p.waitForTimeout(Number(ms ?? 2200)); await p.screenshot({ path: `${out}/${w}-${k}.jpg`, type: 'jpeg', quality: 78, fullPage: !!full }); const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 0) console.log(k, 'OVERFLOW', o); } await b.close();
