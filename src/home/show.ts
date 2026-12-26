@@ -16,6 +16,6 @@ export const show = {
   px: 0, py: 0,  // pointer, eased
 };
 export type Show = typeof show;
-export const quality = { dpr: 1.5, light: false, slower: () => {} };
+export const quality = { dpr: 1.5, light: false, ahead: false /* fetch and unpack later scenes while the first one rests */, slower: () => {} };
 /** How much further back the camera stands on narrow screens. */
 export const fitFor = (a: number) => a < 1 ? Math.max(1.3, 0.72 / Math.max(a, 0.44)) : Math.max(1, 1.4 / a);
