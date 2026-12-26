@@ -10,8 +10,9 @@ One app with six laboratories: Atlas, Simulator, Discovery, Research, NeuroMap U
 
 | | |
 |---|---|
-| ![Connections inside the brain](docs/pictures/inside.jpg) | ![The Atlas, taken apart](docs/pictures/atlas.jpg) |
-| ![A live model neuron](docs/pictures/simulator.jpg) | ![Uzbekistan and its evidence](docs/pictures/neuromap.jpg) |
+| ![A real human Purkinje cell](docs/pictures/neuron.jpg) | ![A synapse built to scale from real molecules](docs/pictures/synapse.jpg) |
+| ![A potassium channel, cut open](docs/pictures/channel.jpg) | ![A model neuron that runs live](docs/pictures/simulator.jpg) |
+| ![Findings for and against one question](docs/pictures/evidence.jpg) | ![Uzbekistan and its evidence](docs/pictures/neuromap.jpg) |
 
 Synaptik is for learning and research planning. It does not diagnose and gives no treatment advice.
 

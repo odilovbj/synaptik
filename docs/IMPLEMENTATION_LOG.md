@@ -13,3 +13,10 @@
 - **Logo and opening (26 December 2026).** The founder's logo was traced to vector curves (99.4% overlap with the drawing) and is used in the app, the icons and this repository. The opening plays once per visit: two neurons meet, transmitters cross until the brain has loaded, five stay, and the camera flies through the gap. It can be skipped, and it stands still when the person asks for less motion.
 - **GitHub Pages.** The site is built and launched from the `main` branch.
 - **Speed on a real laptop.** Measured on the live site with Intel Iris Xe graphics. The 3D world ran at 60 frames per second, but large type that changed its width on scroll was redrawn letter by letter and took the page down to 32. Those effects are transforms now. The page also lowered its own resolution for the wrong reason; it now judges speed only while the page rests. Result: 49 to 58 frames per second, with more than twice the resolution.
+- **The whole product (26 December 2026).** The founder asked for the design of the homepage everywhere, accurate 3D models, a menu that can be seen whole, and a homepage that says what Synaptik is for.
+  - *Menu.* The last items lay below the window and the wheel could not reach them, because the smooth scrolling of the homepage took the wheel. The menu is now sized from the window, and a test opens it at nine window sizes.
+  - *Rooms.* Each laboratory has its own colours, opening and moving picture in one shared system (`src/ui/styles.css`, `src/ui/Opening.tsx`). Every room passes the WCAG AA contrast check.
+  - *Neurons.* One hand-assembled view of a rat cell became five real tracings, four of them human, with axons where they were traced.
+  - *Synapse.* The old drawing was not to scale. The new scene uses published sizes and the real molecules at the same scale.
+  - *Channels.* Six structures from the Protein Data Bank. The program that places the membrane was checked by eye for all six: symmetric axis upright, outer parts outside.
+  - *Guide.* It asks what a person wants to do, or who they are, and leads there.
