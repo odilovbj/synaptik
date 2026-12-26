@@ -17,7 +17,9 @@ If a place offers less, the feature says so and the rest keeps working.
 ## Decisions that differ from the blueprint, and why
 
 - **Vite, not Next.js.** Nothing needs server rendering. A static build runs anywhere, including inside Claude and from the FastAPI server.
-- **View Transitions and CSS, not Framer Motion.** Same effect, no extra download. Motion stops when the person asks for less.
+- **One clock for all movement.** The homepage is one scroll-driven film in `src/home`. GSAP's ticker is the only loop: it moves the scroll (Lenis), then the timelines (ScrollTrigger), then draws the 3D world (React Three Fiber with `frameloop="never"`). Scroll changes the numbers in `show.ts`, and the 3D world only reads them. Motion handles opening and closing parts of the interface. When the person leaves the homepage, everything is removed. The laboratories still use View Transitions and CSS.
+- **Slow computers.** Few processor cores, small screens or the “light” preference give a smaller mesh, fewer fibres and fewer cells. If frames stay slow, the picture resolution drops in steps. The 3D world is not drawn while an opaque panel covers it.
+- **Less motion.** With reduced motion there is no smooth scroll, no pinning and no scrubbing: every scene stands still in its final state. Without 3D graphics, all text, charts, the trail and the map still work.
 - **SVG map, not MapLibre.** Fourteen regions need no tile server, and the map works with a weak connection.
 - **Own small models, not Brian 2 in the browser.** They start at once and give identical numbers on every device. Brian 2 and NEURON are used to check them.
 - **No PostGIS yet.** Borders are drawn, never queried.

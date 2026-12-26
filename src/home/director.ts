@@ -1,0 +1,10 @@
+import gsap from 'gsap'; import { ScrollTrigger } from 'gsap/ScrollTrigger'; import Lenis from 'lenis'; import { show } from './show';
+gsap.registerPlugin(ScrollTrigger); export { gsap, ScrollTrigger };
+/** One clock for everything. GSAP's ticker moves the scroll (Lenis), then the timelines, then draws the 3D world. Nothing else starts its own loop. */
+export class Director { lenis: Lenis | null = null; draw: ((t: number) => void) | null = null; private want = { x: 0, y: 0 }; private slow = 0; private frames = 0; private last = 0; onSlow?: () => void; private n = 0; hidden = false; covered = false;
+  constructor(public calm: boolean) { if (!calm) { this.lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 3.2), smoothWheel: true, syncTouch: false }); this.lenis.on('scroll', ScrollTrigger.update); } gsap.ticker.lagSmoothing(calm ? 500 : 0); gsap.ticker.add(this.tick); addEventListener('pointermove', this.move, { passive: true }); }
+  private move = (e: PointerEvent) => { if (e.pointerType === 'touch' || this.calm) return; this.want.x = e.clientX / innerWidth * 2 - 1; this.want.y = e.clientY / innerHeight * 2 - 1; };
+  private tick = (time: number) => { const t = time * 1000; this.lenis?.raf(t); if (document.hidden) return; show.px += (this.want.x - show.px) * 0.045; show.py += (this.want.y - show.py) * 0.045; if (this.draw && !this.hidden && !this.covered && (!this.calm || this.n++ % 12 === 0)) this.draw(this.calm ? 4000 + this.n / 1e3 : t); const d = t - this.last; this.last = t; if (d < 400 && ++this.frames > 30) { this.slow = this.slow * 0.95 + d * 0.05; if (this.slow > 27 && this.frames > 70) { this.frames = 0; this.slow = 0; this.onSlow?.(); } } };
+  to(y: number | HTMLElement, now = false) { if (this.lenis) this.lenis.scrollTo(y as any, { immediate: now, duration: 1.6 }); else if (typeof y === 'number') scrollTo(0, y); else y.scrollIntoView(); }
+  pause(on: boolean) { on ? this.lenis?.stop() : this.lenis?.start(); }
+  dispose() { gsap.ticker.remove(this.tick); removeEventListener('pointermove', this.move); this.lenis?.destroy(); this.draw = null; } }

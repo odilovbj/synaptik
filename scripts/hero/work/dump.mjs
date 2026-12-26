@@ -1,0 +1,4 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import fs from 'fs';
+const d=await new NodeIO().registerExtensions(ALL_EXTENSIONS).read('/home/claude/spike/mesh/3d-vh-m-allen-brain.glb');let total=0;const out=[];
+for(const n of d.getRoot().listNodes()){const m=n.getMesh();if(!m)continue;const P=[],I=[];for(const p of m.listPrimitives()){const a=p.getAttribute('POSITION').getArray(),ix=p.getIndices()?.getArray()??Uint32Array.from({length:a.length/3},(_,i)=>i),o=P.length/3;for(const v of a)P.push(v);for(const i of ix)I.push(i+o)}total+=I.length/3;const h=Buffer.alloc(8);h.writeUInt32LE(P.length/3,0);h.writeUInt32LE(I.length/3,4);out.push(h,Buffer.from(Float32Array.from(P).buffer),Buffer.from(Uint32Array.from(I).buffer))}
+fs.writeFileSync('/tmp/hero/parts.bin',Buffer.concat(out));console.log('triangles in source',total)
