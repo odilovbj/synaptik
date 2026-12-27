@@ -1,0 +1,16 @@
+import { describe, expect, it } from 'vitest'; import fix from '../fixtures/models.json'; import { logistic, multiple } from '../../src/stats/models';
+const near = (a: number, b: number, tol: number) => expect(Math.abs(a - b)).toBeLessThan(tol);
+describe('multiple linear regression against statsmodels', () => { const f = multiple(fix.linear.y, fix.linear.x, ['x1', 'x2', 'x3'])!;
+  it('fits', () => { expect(f).toBeTruthy(); expect(f.n).toBe(80); });
+  it('has the same coefficients, standard errors and p-values', () => { f.terms.forEach((t, j) => { near(t.b, fix.linear.b[j], 1e-9); near(t.se, fix.linear.se[j], 1e-9); near(t.t, fix.linear.t[j], 1e-7); near(t.p, fix.linear.p[j], 1e-9); near(t.ci[0], fix.linear.ci[j][0], 1e-7); near(t.ci[1], fix.linear.ci[j][1], 1e-7); }); });
+  it('has the same fit statistics', () => { near(f.r2, fix.linear.r2, 1e-12); near(f.adj, fix.linear.adj, 1e-12); near(f.f, fix.linear.f, 1e-7); near(f.fp, fix.linear.fp, 1e-9); near(f.sigma, fix.linear.sigma, 1e-10); });
+  it('has the same variance inflation factors', () => f.vif.forEach((v, j) => near(v, fix.linear.vif[j], 1e-8)));
+  it('warns when two predictors carry the same information', () => { const x = fix.linear.x[0], same = x.map(v => v * 2 + 1), f2 = multiple(fix.linear.y, [x, same], ['a', 'b']); expect(f2 === null || f2.warn.some(w => /cannot be told apart/.test(w))).toBe(true); });
+  it('refuses when there are fewer rows than predictors', () => expect(multiple([1, 2, 3], [[1, 2, 3], [2, 1, 0], [0, 1, 4]], ['a', 'b', 'c'])).toBe(null)); });
+describe('logistic regression against statsmodels', () => { const g = logistic(fix.logit.y, fix.logit.x, ['a', 'b'])!;
+  it('fits and settles', () => { expect(g.converged).toBe(true); expect(g.n).toBe(200); });
+  it('has the same coefficients and standard errors', () => { g.terms.forEach((t, j) => { near(t.b, fix.logit.b[j], 1e-6); near(t.se, fix.logit.se[j], 1e-6); near(t.z, fix.logit.z[j], 1e-5); near(t.p, fix.logit.p[j], 1e-6); }); });
+  it('has the same likelihood, pseudo R squared and accuracy', () => { near(g.ll, fix.logit.ll, 1e-7); near(g.ll0, fix.logit.ll0, 1e-6); near(g.r2, fix.logit.r2, 1e-8); near(g.lrp, fix.logit.lrp, 1e-7); near(g.accuracy, fix.logit.accuracy, 1e-12); });
+  it('gives odds ratios that match the coefficients', () => g.terms.forEach(t => near(Math.log(t.or), t.b, 1e-12)));
+  it('notices perfect separation', () => { const y = Array.from({ length: 40 }, (_, i) => (i < 20 ? 0 : 1)), x = y.map(v => v + Math.random() * 0.01), g2 = logistic(y, [x], ['x']); expect(g2 && g2.separated).toBe(true); });
+  it('refuses when every row has the same answer', () => expect(logistic([1, 1, 1, 1, 1], [[1, 2, 3, 4, 5]], ['x'])).toBe(null)); });
