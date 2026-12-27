@@ -6,3 +6,5 @@ export const useRoute = () => useSyncExternalStore(f => { subs.add(f); return ()
 export const go = (r: string) => { location.hash = r; };
 /** "atlas-hippocampus" has the page "atlas" and the rest "hippocampus". */
 export const split = (r: string): [string, string] => { const i = r.indexOf('-'); return i < 0 ? [r, ''] : [r.slice(0, i), r.slice(i + 1)]; };
+/** A search for papers, as an address. */
+export const papersFor = (q: string) => 'discovery-find-' + q.trim().toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

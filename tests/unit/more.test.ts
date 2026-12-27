@@ -1,0 +1,8 @@
+import { describe, expect, it } from 'vitest'; import ref from '../fixtures/more.json'; import { runAdEx, runCortex, runWC, describeWC, describeAdEx, ADEX_DEFAULT, CORTEX_DEFAULT, WC_DEFAULT } from '../../src/sim/more';
+/** The fixtures were solved with SciPy at a tolerance of about 1e-11 (scripts in docs/SCIENTIFIC_VALIDATION.md). */
+describe('further models against SciPy', () => {
+  it.each(ref.adex.map((x, i) => [i, x] as const))('AdEx case %i', (_, x) => { const r = runAdEx(x.p as any); expect(r.spikes.length).toBe(x.spikes.length); r.spikes.forEach((s, i) => expect(Math.abs(s - x.spikes[i])).toBeLessThan(0.05)); });
+  it.each(ref.cortex.map((x, i) => [i, x] as const))('cortical neuron case %i', (_, x) => { const r = runCortex(x.p as any); expect(Math.abs(r.rest - x.rest)).toBeLessThan(0.01); expect(r.spikes.length).toBe(x.spikes.length); r.spikes.forEach((s, i) => expect(Math.abs(s - x.spikes[i])).toBeLessThan(0.2)); });
+  it.each(ref.wc.map((x, i) => [i, x] as const))('Wilson-Cowan case %i', (_, x) => { const r = runWC(x.p as any); x.E.forEach((e, i) => { expect(Math.abs(r.E[i * 40] - e)).toBeLessThan(1e-4); expect(Math.abs(r.I[i * 40] - x.I[i])).toBeLessThan(1e-4); }); });
+  it('behaves as the lessons say', () => { expect(describeWC(runWC(WC_DEFAULT))).toMatch(/rhythm of/); expect(describeWC(runWC({ ...WC_DEFAULT, P: 0 }))).toMatch(/No rhythm/); const a = runAdEx(ADEX_DEFAULT); expect(a.first!).toBeGreaterThan(a.last!); expect(describeAdEx(runAdEx({ ...ADEX_DEFAULT, I: 0.3 }))).toBe('No spike'); expect(runCortex({ ...CORTEX_DEFAULT, gM: 0 }).spikes.length).toBeGreaterThan(runCortex(CORTEX_DEFAULT).spikes.length); });
+});

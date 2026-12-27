@@ -12,11 +12,17 @@ BUILT_IN = pathlib.Path(__file__).resolve().parent.parent / "courses.json"
 
 class Option(BaseModel): t: str = Field(min_length=1, max_length=400); why: str = Field(default="", max_length=1000)
 class Exercise(BaseModel):
-    k: Literal["choice", "order", "short", "match"]; q: str = Field(min_length=3, max_length=1000); story: str | None = Field(default=None, max_length=4000)
+    k: Literal["choice", "order", "short", "match", "label", "number"]; q: str = Field(min_length=3, max_length=1000); story: str | None = Field(default=None, max_length=4000)
     o: list[Option] | None = Field(default=None, max_length=8); a: int | None = None; items: list[str] | None = Field(default=None, max_length=10); pairs: list[list[str]] | None = Field(default=None, max_length=8); must: list[list[str]] | None = Field(default=None, max_length=8); model: str | None = Field(default=None, max_length=2000); why: str = Field(default="", max_length=2000)
+    predict: bool | None = None; fig: Literal["neuron", "synapse", "spike", "membrane", "loops", "ltp", "tube"] | None = None; lo: float | None = None; hi: float | None = None; unit: str | None = Field(default=None, max_length=40); miss: str | None = Field(default=None, max_length=1000)
 
 
-class Part(BaseModel): h: str = Field(min_length=1, max_length=200); p: list[str] = Field(max_length=30); everyday: str | None = Field(default=None, max_length=3000); deeper: list[str] | None = Field(default=None, max_length=12); expert: list[str] | None = Field(default=None, max_length=12)
+class Embed(BaseModel):
+    """Something to do inside a section: a model, a drawing, structures of the brain, or a link."""
+    t: Literal["hh", "synapse", "stdp", "memory", "map", "samples", "nernst", "lif", "sum", "dose", "drift", "ci", "fig", "brain", "link"]; id: Literal["neuron", "synapse", "spike", "membrane", "loops", "ltp", "tube"] | None = None; parts: list[str] | None = Field(default=None, max_length=12); say: str | None = Field(default=None, max_length=600); to: str | None = Field(default=None, max_length=150, pattern=r"^[a-z][A-Za-z0-9-]*$"); name: str | None = Field(default=None, max_length=160)
+
+
+class Part(BaseModel): h: str = Field(min_length=1, max_length=200); p: list[str] = Field(max_length=30); everyday: str | None = Field(default=None, max_length=3000); deeper: list[str] | None = Field(default=None, max_length=12); expert: list[str] | None = Field(default=None, max_length=12); e: Embed | None = None
 class Ref(BaseModel): c: str = Field(min_length=5, max_length=600); doi: str | None = Field(default=None, pattern=r"^10\.\d{4,9}/\S+$"); url: str | None = Field(default=None, pattern=r"^https://\S+$", max_length=600); say: str = Field(default="", max_length=500)
 class Go(BaseModel): to: str = Field(max_length=150, pattern=r"^[a-z][A-Za-z0-9-]*$"); name: str = Field(min_length=1, max_length=160)
 class Doc(BaseModel):
@@ -150,6 +156,8 @@ def routes(core: Core) -> APIRouter:
                 elif q["k"] == "choice" and any(not o.get("why") for i, o in enumerate(q["o"]) if i != q["a"]): out.append(f"A wrong answer in “{l['title']}” has no explanation: {q['q'][:60]}")
                 elif q["k"] == "order" and len(q.get("items") or []) < 3: out.append(f"A sequence in “{l['title']}” needs at least three steps.")
                 elif q["k"] == "match" and len(q.get("pairs") or []) < 2: out.append(f"A matching question in “{l['title']}” needs at least two pairs.")
+                elif q["k"] == "label" and not q.get("fig"): out.append(f"A labelling question in “{l['title']}” has no drawing.")
+                elif q["k"] == "number" and (q.get("lo") is None or q.get("hi") is None or q["lo"] > q["hi"] or not q.get("miss")): out.append(f"A number question in “{l['title']}” needs a range and a hint for wrong answers.")
                 elif q["k"] == "short" and not (q.get("must") and q.get("model")): out.append(f"A short answer in “{l['title']}” needs key words and a model answer.")
         return out
 

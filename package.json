@@ -13,7 +13,8 @@
     "preview": "vite preview --port 4173",
     "e2e": "playwright test",
     "assets": "node scripts/pack-atlas.mjs",
-    "server:test": "cd server && python -m pytest -q"
+    "server:test": "cd server && python -m pytest -q",
+    "courses": "WRITE_COURSES=1 vitest run tests/unit/courses.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^6.0.0",

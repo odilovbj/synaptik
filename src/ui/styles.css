@@ -47,3 +47,5 @@ input[type=range]{appearance:none;-webkit-appearance:none}input[type=range]::-we
 [data-room=academy]{--bg:#2a0b12;--deep:#1f070c;--surface:#3a131c;--raised:#50202b;--line:#59262f;--strong:#9c5a66;--text:#fff1e7;--quiet:#dfb9b1;--go:#ffd0a0;--go-ink:#33100b}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important;scroll-behavior:auto!important}}:root[data-motion=less] *,:root[data-motion=less] *::before{animation:none!important;transition:none!important}
 @media print{.top,.rail,.toasts{display:none}body{background:#fff;color:#000}}
+
+.tabs.all{flex-wrap:wrap;overflow:visible;row-gap:0}
