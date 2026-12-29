@@ -1,0 +1,5 @@
+.eeg{display:grid;gap:2rem clamp(1.5rem,4vw,4rem);align-items:start}
+.trace{width:100%}.trace svg{width:100%;display:block;background:#07080f;border-radius:8px}.trace text{fill:var(--quiet);font:400 .8rem/1 'IBM Plex Sans'}
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.8rem clamp(1rem,2.4vw,2rem);margin:0}.marks div{border-top:2px solid var(--line);padding-top:.5rem}.marks .good{border-color:var(--good)}.marks dt{font-size:.86rem;color:var(--quiet);line-height:1.25}.marks dd{margin:.15rem 0 0;font:500 clamp(1.3rem,2vw,1.8rem)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.chooser small{font-variant-numeric:tabular-nums;opacity:.65;font-size:.8em}
+.mixer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.1rem clamp(1.2rem,3vw,2.6rem);border-block:1px solid var(--line);padding-block:1.2rem}.mixer .row{align-self:end}

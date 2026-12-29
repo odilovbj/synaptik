@@ -3,8 +3,8 @@ import { save, useItem } from './store'; import type { Done } from '../learn/exe
 export interface Card { box: number; due: string; seen: number; miss: number }
 export type Goal = 'curious' | 'school' | 'university' | 'compute' | 'research' | 'health' | 'teach';
 export interface Learner { level?: 'Beginner' | 'Intermediate' | 'Advanced'; interests?: string[]; goal?: Goal; course?: string; asked?: boolean }
-export interface Progress { done: Record<string, string>; answers: Record<string, number[]>; solved: Record<string, string>; notes: Record<string, string>; /** by lesson, then by the number of the question */ tries: Record<string, Record<string, Done>>; cards: Record<string, Card>; saved: string[]; last: { route: string; title: string; at: string }[]; you: Learner; /** days with some work, newest last */ days: string[] }
-const ZERO: Progress = { done: {}, answers: {}, solved: {}, notes: {}, tries: {}, cards: {}, saved: [], last: [], you: {}, days: [] };
+export interface Progress { done: Record<string, string>; answers: Record<string, number[]>; solved: Record<string, string>; notes: Record<string, string>; /** by lesson, then by the number of the question */ tries: Record<string, Record<string, Done>>; cards: Record<string, Card>; /** best score in the small challenges, by page and case */ games: Record<string, Record<string, number>>; saved: string[]; last: { route: string; title: string; at: string }[]; you: Learner; /** days with some work, newest last */ days: string[] }
+const ZERO: Progress = { done: {}, answers: {}, solved: {}, notes: {}, tries: {}, cards: {}, games: {}, saved: [], last: [], you: {}, days: [] };
 export const useProgress = () => { const it = useItem<Progress>('academy-progress'), p: Progress = { ...ZERO, ...it?.data }; return [p, (x: Partial<Progress>) => save<Progress>('progress', 'Academy progress', { ...p, ...x }, 'academy-progress')] as const; };
 /** Days until a question returns: after 1, 3, 7, 16 and 35 days. A mistake brings it back tomorrow. */
 export const GAPS = [1, 3, 7, 16, 35]; const DAY = 86400000;
