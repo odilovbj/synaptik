@@ -19,11 +19,10 @@ In this order, because each step makes the next one safer.
 
 **Later**
 
-10. A traced neuron with its branches as a simulation.
-11. Another country in Central Asia.
-12. Large files in an object store.
-13. Two people editing at the same moment.
-14. An independent security test.
+10. Another country in Central Asia.
+11. Large files in an object store.
+12. Two people editing at the same moment.
+13. An independent security test.
 
 **Not without partners**
 

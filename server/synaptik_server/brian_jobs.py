@@ -5,6 +5,7 @@ SWEEP = r'''
 import sys, json
 import numpy as np
 from brian2 import *
+from builtins import max, min  # brian2 brings NumPy's own, which read two numbers as a list and an axis
 prefs.codegen.target = "numpy"; p = json.load(sys.stdin); defaultclock.dt = 0.02*ms
 xs = np.linspace(p["x"]["from"], p["x"]["to"], p["x"]["n"]); ys = np.linspace(p["y"]["from"], p["y"]["to"], p["y"]["n"])
 X, Y = np.meshgrid(xs, ys); base = p["base"]; val = {k: np.full(X.size, float(v)) for k, v in base.items()}
@@ -32,6 +33,7 @@ NETWORK = r'''
 import sys, json
 import numpy as np
 from brian2 import *
+from builtins import max, min  # brian2 brings NumPy's own, which read two numbers as a list and an axis
 prefs.codegen.target = "numpy"; p = json.load(sys.stdin); seed(p["seed"]); defaultclock.dt = 0.1*ms
 N = p["N"]; NE = int(N*0.8); we = p["we"]; wi = p["wi"]*-1
 g = NeuronGroup(N, """dv/dt = (ge+gi-(v+49.0))/(20*ms) : 1 (unless refractory)

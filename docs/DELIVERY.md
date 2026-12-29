@@ -16,11 +16,11 @@ The homepage film, the logo and its opening. The Atlas with its cut, circuits an
 
 ## 3. New
 
-Learning plan, spaced review, map of ideas, exercises, classes, certificates. Three more models, predictions before results, large simulations. Molecule explorer, treatment evidence, hypothesis explorer, four literature sources, paper explainer. Experiment builder, regression with several predictors, repeat checks. Guided tours. Projects, institutions, community, profiles, inbox, news. The control center. Published datasets with versions. A start in one step on your own computer.
+Learning plan, spaced review, map of ideas, exercises, classes, certificates. Three more models, predictions before results, large simulations. Molecule explorer, treatment evidence, hypothesis explorer, four literature sources, paper explainer. Four traced neurons simulated with their dendrites. Experiment builder, regression with several predictors, repeat checks, an EEG recording to clean, a study with a hidden flaw to find. Guided tours. Projects, institutions, community, profiles, inbox, news. The control center. Published datasets with versions. A start in one step on your own computer.
 
 ## 4. Not finished
 
-STATUS.md has the full list. The large ones: Uzbek and Russian, sign-in with Google and others, a traced neuron as a simulation, editing by two people at the same moment, Semantic Scholar.
+STATUS.md has the full list. The large ones: Uzbek and Russian, sign-in with Google and others, editing by two people at the same moment, Semantic Scholar.
 
 ## 5. Needs an account or a key from you
 

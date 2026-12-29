@@ -4,6 +4,8 @@
 
 - No outside expert has reviewed the lessons, descriptions, trail links or NeuroMap wording. See EXPERT_REVIEW.md.
 - The neuron models are simple. Every model page lists what is left out. One model neuron does not explain a disease.
+- The four traced neurons have the shape of real cells, but their channels come from a published model of 1996. They show what shape can do, not how these cells fired.
+- The EEG recordings and the people in “Break the experiment” are invented. Their sizes were chosen for teaching.
 - Reaction times include delays of screen, keyboard and browser.
 - NeuroMap shows how little is published. It cannot say how common a disease is in a region without data.
 

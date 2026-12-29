@@ -7,3 +7,5 @@
 .odds{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:baseline}.odds b{font:500 clamp(1.6rem,3vw,2.4rem)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.odds i{grid-column:1/-1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--caution) var(--at),var(--line) 0)}
 .stim{display:grid;place-items:center;height:11rem}.stim b{font:600 clamp(3rem,9vw,6rem)/1 var(--display);letter-spacing:-.03em}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem clamp(1.5rem,4vw,4rem)}.opt[data-state=right]{border-color:var(--good)}.opt[data-state=wrong]{border-color:var(--caution);opacity:.7}
+/* Laboratory pages use the full width; the two columns of .part belong to lessons. */
+.part.full.full.full>*{grid-column:1/-1!important}

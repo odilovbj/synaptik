@@ -34,7 +34,7 @@ Version 2.0.0. Each line was tried, not only built. “Tested” names a test th
 |---|---|---|
 | Nine models in the browser with settings, playback, predictions, exports, NeuroML | Working | Compared with SciPy, Brian 2, NEURON or formulas |
 | Large simulations with Brian 2 | Needs setup | Runs and tested here. Hosting needs the package `brian2` |
-| Traced neuron simulated with its branches | Not built | Needs a heavier solver and checked channel densities |
+| Four traced neurons simulated with all their dendrites | Working | Compared with NEURON. Channels and the standard axon follow a published model of 1996, not measurements of these cells |
 
 ## Discovery
 
@@ -51,6 +51,8 @@ Version 2.0.0. Each line was tried, not only built. “Tested” names a test th
 | Feature | State | Notes |
 |---|---|---|
 | Four built-in tasks, experiment builder with versions and quality checks | Working | Timing was not checked with a photodiode |
+| Clean an EEG recording: three made-up cases and your own mixture | Working | Filters compared with SciPy. Real recordings cannot be loaded |
+| Break the experiment: a small study with one hidden flaw | Working | The people and the sizes of the flaws are invented, and the page says so |
 | Studies with consent, plan, deletion of a person | Working | Ethics approval is the researcher's duty |
 | Data: import, clean, 10 tests, several predictors, planned or exploratory, code to repeat it | Working | Compared with SciPy and statsmodels |
 | Repeat a result, including against outside programs | Working | |

@@ -13,6 +13,7 @@ import { Lines } from '../ui/charts';
 import { Cite, Ext, Loading, Slider, doi } from '../ui/components';
 import { turnKeys } from './scale';
 import { Related } from '../learn/Related';
+import './rooms.css';
 import './traced.css';
 
 const IDS = ['human-pyramidal', 'rat-ca1', 'human-martinotti', 'human-basket'], SPINY = new Set(['human-pyramidal', 'rat-ca1']), START: Record<string, number> = { 'human-pyramidal': 0.1, 'rat-ca1': 0.1, 'human-martinotti': 0.1, 'human-basket': 0.1 }, END = CABLE_TIME.pre + CABLE_TIME.stim + CABLE_TIME.post;

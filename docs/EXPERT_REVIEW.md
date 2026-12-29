@@ -10,6 +10,9 @@ Everything below was written from papers and general textbook knowledge by the d
 | Two labels in the source atlas that we corrected | `docs/SCIENTIFIC_VALIDATION.md` | An anatomist | Left and right |
 | Membrane position of six proteins | `src/content/micro.ts` | A structural biologist | Potassium channel |
 | Model descriptions and what they leave out | `src/content/models.tsx`, `models2.tsx` | A computational neuroscientist | Adaptive neuron, cortical neuron types |
+| Traced neurons: channels, standard axon, what is left out | `src/labs/Traced.tsx`, `src/sim/cable.ts` | A computational neuroscientist | Blocking the M-current, dendrites without channels |
+| EEG cleaning: sizes, advice about filters, scores | `src/labs/EEG.tsx`, `src/sim/eeg.ts` | An EEG researcher | High-pass from 0.3 Hz |
+| Flaws in “Break the experiment” | `src/labs/Break.tsx`, `src/sim/confound.ts` | An experimental psychologist | Words after the answer |
 | The question about ion channels and firing, with its links and limits | `src/content/trails.ts` | An electrophysiologist | “What it does not show” |
 | 6 conditions, evidence classes, gaps | `src/content/neuromap.ts` | An epidemiologist who knows Uzbekistan | Stroke first, then epilepsy |
 | Interpretation texts of the statistics | `src/stats/analyse.ts`, `format.ts` | A statistician | Words about p-values and small samples |

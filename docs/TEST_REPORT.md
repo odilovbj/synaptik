@@ -5,9 +5,9 @@ Version 2.0.0, 29 December 2026. Linux, Node 22, Python 3.13, PostgreSQL 16, Chr
 | Tests | Result |
 |---|---|
 | Types, strict | No errors |
-| Unit: models, statistics, lessons, links, file formats | 208 of 208 |
-| Server against a real PostgreSQL | 46 of 46 |
-| Browser: pages, trails, data, studies, Claude mode | 14 of 14 |
+| Unit: models, statistics, lessons, links, file formats | 247 of 247 |
+| Server against a real PostgreSQL, with Brian 2.11.0 and NumPy 2.6.0 | 46 of 46 |
+| Browser: pages, trails, data, studies, traced neuron, EEG, hidden flaw, Claude mode | 17 of 17 |
 | Browser: journeys with server, database and e-mails written to a folder | 24 of 24 |
 | Browser: homepage | 6 of 6 |
 | Browser: menu, guide, Atlas | 5 of 5 |

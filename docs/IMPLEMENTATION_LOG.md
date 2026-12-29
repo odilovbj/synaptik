@@ -25,4 +25,8 @@
   - *Learning.* 46 lessons in 18 paths with exercises that explain mistakes, spaced review, a map of ideas, certificates, and links from every room back to a lesson.
   - *Laboratories.* Molecule and treatment explorers, hypothesis explorer, three more models, large simulations, experiment builder, several predictors, repeat checks against outside programs, all evidence of NeuroMap in one table.
   - *Faults that tests found.* The warning about uneven errors in regressions compared the rows in file order, not along the prediction. Two addresses in the app led nowhere. New people landed in an empty workspace and not at their learning plan. The restore script failed with a newer `pg_dump`. The Docker image lacked the control center. Each has a test or was tried again.
-
+- **Three practical rooms (29 December 2026).** A real neuron with its branches, Clean an EEG recording, and Break the experiment.
+  - *Connected.* They were built but hard to find: search, Help, ideas and lessons did not know them, and Help still said that traced neurons were not built. Now search finds them, five lessons and five ideas lead there, and the Atlas opens the same cell in the Simulator. A test keeps it so.
+  - *Two tests that failed by chance.* One chose a role in the filter of the list of people before the page of the person had opened. One compared the number of buttons with itself a moment later. The first waits now, the second checks the real rule: nobody can approve the own evidence.
+  - *Large simulations with new NumPy.* With NumPy 2.6 the large network stopped, because the import of Brian 2 replaced Python's `min` and `max` with others. The programs name the right ones now.
+  - *Looks.* The choice of cells had no style when the page was opened directly, and the result of “Break the experiment” stood in the column of a lesson. Both were seen on photographs of the pages.

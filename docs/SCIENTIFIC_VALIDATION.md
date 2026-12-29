@@ -13,6 +13,9 @@
 | Adaptive neuron (AdEx) | SciPy | Spikes within 0.05 ms |
 | Cortical neuron types (Izhikevich) | SciPy | Spikes within 0.2 ms |
 | Two populations (Wilson-Cowan) | SciPy | 0.0001 |
+| Traced neurons with dendrites | NEURON 9.0.2 with the authors' channel files (ModelDB 2488), 4 cells at 2 currents each | Same number of spikes in all; every spike within 0.1 ms; resting voltage within 0.001 mV |
+| EEG filters | SciPy: `butter`, `sosfilt`, `sosfiltfilt`, `iirnotch`; 6 filters | Coefficients within 1e-9, signals within 0.000001 |
+| Break the experiment | Known truth: 3,000 studies without effect or flaw | About 5% false alarms, as p < 0.05 promises |
 | Hodgkin-Huxley on the server | Brian 2 against the browser model | Agree within the tolerance in the test |
 | Multiple and logistic regression | statsmodels 0.15.0 | See `tests/unit/models.test.ts` |
 | Number perception | Simulated people with a known Weber fraction | The fitted value returns to the true one within the limits in `tests/unit/tasks.test.ts` |
