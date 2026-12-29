@@ -1,20 +1,19 @@
-# Hosting on Render. Create the database at Supabase or Render first, then: New > Blueprint > this repository.
-# Render asks for every value marked sync: false. Nothing secret is written here.
+# Free hosting on Render, with a free PostgreSQL at Supabase. New > Blueprint > this repository. docs/DEPLOYMENT.md has every step.
+# Render asks for the two values marked sync: false. Nothing secret is written here.
 services:
   - type: web
     name: synaptik
     runtime: docker
-    plan: free            # sleeps after 15 quiet minutes; the next visitor waits about a minute. "starter" does not sleep.
+    region: frankfurt     # the same city as the database
+    plan: free            # sleeps after 15 quiet minutes; the next visitor waits about a minute. A paid plan does not sleep.
     healthCheckPath: /api/health
     envVars:
       - { key: ENVIRONMENT, value: production }
       - { key: BEHIND_PROXY, value: "1" }
       - { key: SECRET_KEY, generateValue: true }
-      - { key: DATABASE_URL, sync: false }     # postgresql://... with ?sslmode=require
-      - { key: SITE_URL, sync: false }         # https://synaptik.onrender.com or your own domain
-      - { key: ADMIN_EMAIL, sync: false }
-      - { key: CONTACT_EMAIL, sync: false }
-      - { key: SMTP_HOST, sync: false }
-      - { key: SMTP_USER, sync: false }
-      - { key: SMTP_PASSWORD, sync: false }
-      - { key: SMTP_FROM, sync: false }
+      - { key: OPEN_REGISTRATION, value: "0" }   # starts closed: only ADMIN_EMAIL can make the first account. Open it later in the control center.
+      - { key: DATABASE_URL, sync: false }       # Supabase > Connect > Session pooler, with ?sslmode=require at the end
+      - { key: ADMIN_EMAIL, sync: false }        # your address
+# Later, in the settings of the service:
+#   E-mail: SMTP_HOST, SMTP_USER, SMTP_PASSWORD, SMTP_FROM and SMTP_PORT=2525. Render's free plan blocks the ports 25, 465 and 587.
+#   Your own domain: SITE_URL. Until then the address that Render gives is used.

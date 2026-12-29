@@ -6,12 +6,12 @@ Nothing secret has a default. Values that the control center can also set win ov
 |---|---|---|
 | `DATABASE_URL` | yes | `postgresql://user:password@host:5432/name` |
 | `SECRET_KEY` | for two-step sign-in and saved AI keys | Long random text. `python -m synaptik_server secret` makes one. Do not change it later |
-| `SITE_URL` | for e-mail links | The public address, with https |
+| `SITE_URL` | for e-mail links | The public address, with https. On Render the address of the service is used when this is empty |
 | `ADMIN_EMAIL` | first start | The account with this address becomes super administrator |
 | `ENVIRONMENT` | no | `production` (default), `staging` or `development` |
 | `BEHIND_PROXY` | behind Caddy or Render | `1` trusts the address that the proxy reports |
 | `INSECURE_COOKIES` | only on localhost | `1` allows sign-in without https |
-| `OPEN_REGISTRATION` | no | `0` stops new accounts |
+| `OPEN_REGISTRATION` | no | `0` stops new accounts. The address in `ADMIN_EMAIL` can still make the first super administrator |
 | `SESSION_DAYS` | no | How long a sign-in lasts. 30 |
 | `REQUESTS_PER_MINUTE` | no | For one address. 1800, because a school can share one address. 0 turns it off |
 | `STATIC_DIR` | in the image: set | Folder of the built web app |

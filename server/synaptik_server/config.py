@@ -24,7 +24,8 @@ class Settings:
     environment: str = _env("ENVIRONMENT", "production")
     database_url: str = _secret("DATABASE_URL")
     static_dir: str = _env("STATIC_DIR")
-    site_url: str = _env("SITE_URL")
+    # Render tells a service its own address, so nobody has to type it.
+    site_url: str = field(default_factory=lambda: os.environ.get("SITE_URL") or os.environ.get("RENDER_EXTERNAL_URL", ""))
     secure_cookies: bool = field(default_factory=lambda: os.environ.get("INSECURE_COOKIES", "") != "1")
     behind_proxy: bool = _flag("BEHIND_PROXY", False)
     open_registration: bool = _flag("OPEN_REGISTRATION", True)

@@ -83,11 +83,18 @@ def routes(core: Core) -> APIRouter:
         """The person who is signed in, or null."""
         return {"user": public(u) if u else None}
 
+    def first_admin(e: str) -> bool:
+        """A server can start closed: only the address in ADMIN_EMAIL gets in, and only until there is a super administrator."""
+        if not s.admin_email or e != s.admin_email:
+            return False
+        with core.db() as c:
+            return not c.execute("select 1 from users where role = 'superadmin' limit 1").fetchone()
+
     @r.post("/register", status_code=201)
     def register(b: Register, req: Request, res: Response):
-        if not core.settings()["registration"]["open"]:
-            raise HTTPException(403, "This server does not accept new accounts now.")
         e = b.email.strip().lower()
+        if not core.settings()["registration"]["open"] and not first_admin(e):
+            raise HTTPException(403, "This server does not accept new accounts now.")
         core.limit("reg:" + core.ip(req), 10, 60)
         if not EMAIL.match(e):
             raise HTTPException(422, "This e-mail address is not complete.")
