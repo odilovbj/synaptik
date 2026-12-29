@@ -1,0 +1,20 @@
+# Hosting on Render. Create the database at Supabase or Render first, then: New > Blueprint > this repository.
+# Render asks for every value marked sync: false. Nothing secret is written here.
+services:
+  - type: web
+    name: synaptik
+    runtime: docker
+    plan: free            # sleeps after 15 quiet minutes; the next visitor waits about a minute. "starter" does not sleep.
+    healthCheckPath: /api/health
+    envVars:
+      - { key: ENVIRONMENT, value: production }
+      - { key: BEHIND_PROXY, value: "1" }
+      - { key: SECRET_KEY, generateValue: true }
+      - { key: DATABASE_URL, sync: false }     # postgresql://... with ?sslmode=require
+      - { key: SITE_URL, sync: false }         # https://synaptik.onrender.com or your own domain
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: CONTACT_EMAIL, sync: false }
+      - { key: SMTP_HOST, sync: false }
+      - { key: SMTP_USER, sync: false }
+      - { key: SMTP_PASSWORD, sync: false }
+      - { key: SMTP_FROM, sync: false }

@@ -2,7 +2,7 @@ FROM node:22-slim AS web
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
-COPY index.html tsconfig.json vite.config.ts ./
+COPY index.html admin.html tsconfig.json vite.config.ts ./
 COPY src ./src
 COPY public ./public
 RUN npx vite build

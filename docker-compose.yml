@@ -15,6 +15,7 @@ services:
     environment:
       DATABASE_URL: postgresql://synaptik:${POSTGRES_PASSWORD}@db:5432/synaptik
       BEHIND_PROXY: "1"
+      SITE_URL: "https://${SITE:-localhost}"
     expose: ["8000"]
     restart: unless-stopped
   web:

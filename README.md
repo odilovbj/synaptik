@@ -18,62 +18,45 @@ Synaptik is for learning and research planning. It does not diagnose and gives n
 
 ## The website
 
-https://odilovbj.github.io/synaptik/ is built from this repository on every push to `main` (`.github/workflows/pages.yml`). It is a static site: all laboratories, simulations, statistics, lessons and PubMed search work, and your work stays in your browser. Accounts, groups, sharing and AI need the server below.
+https://odilovbj.github.io/synaptik/ is built from this repository on every push to `main` (`.github/workflows/pages.yml`). It is a static site: all laboratories, simulations, statistics, lessons and PubMed search work, and your work stays in your browser. Molecule, trial and literature searches ask the public databases directly from the browser. Accounts, shared projects, courses with certificates, moderation, AI and large simulations need the server below.
 
-## Try it on your computer (Windows, macOS or Linux)
+## Run everything on your computer
 
-1. Install Node.js 22 or newer from https://nodejs.org. Accept the defaults.
-2. Open a terminal in this folder. On Windows: open the folder, click the address bar, type `powershell` and press Enter.
-3. Run these two commands:
+You need [Python](https://www.python.org/downloads/) 3.11 or newer and [Node.js](https://nodejs.org) 22 or newer. Accept the defaults when you install them.
 
-```
-npm install
-npm run dev
-```
+| | |
+|---|---|
+| Windows | Double-click `start.bat` |
+| macOS, Linux | `./start.sh` |
 
-4. Open the address it shows, usually http://localhost:5173.
+The first start takes a few minutes. Your browser then opens http://localhost:8000. Type the e-mail address that you will use; the account with this address becomes the administrator, and the control center is at http://localhost:8000/admin. A small PostgreSQL runs inside the project, so there is nothing else to install. Your data lies in your home folder, in `synaptik-data`. E-mails are written there too, in `mail`, and not sent.
 
-This is demo mode. It needs no account and no paid service. Your work stays in your browser. AI is off.
+Only the web app, without accounts: `npm install`, then `npm run dev`.
 
-## Run the full server (accounts, groups, sharing, AI)
+## Put it online
 
-You need Docker. See docs/DEPLOYMENT.md for a real address with HTTPS.
-
-```
-cp .env.example .env        (Windows: copy .env.example .env)
-```
-
-Set `POSTGRES_PASSWORD` in `.env`, then:
-
-```
-docker compose up --build
-```
-
-Open https://localhost. AI stays off until you add `ANTHROPIC_API_KEY` and `AI_MODEL`.
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) describes three ways: Render with Supabase, your own Linux server with Docker, or only the static website. [docs/DEPLOYMENT_CHECKLIST.md](docs/DEPLOYMENT_CHECKLIST.md) lists what to do before you invite people.
 
 ## Tests
 
 | Command | What it checks |
 |---|---|
 | `npm run check` | Types, in strict mode |
-| `npm test` | Models and statistics against SciPy, Brian 2 and formulas; evidence checks; file formats |
-| `npm run e2e` | The whole app in a real browser, with accessibility and a 360-pixel phone (run `npm run build` first; needs Python and `server/requirements-dev.txt`) |
+| `npm test` | Models and statistics against SciPy, statsmodels, Brian 2 and formulas; lessons, links and file formats |
+| `npm run e2e` | 18 user journeys against the real server and database, every page at two sizes, accessibility (run `npm run build` first; needs `server/requirements-dev.txt`) |
 | `cd server && python -m pytest` | The server against a real PostgreSQL |
 
-## Where things are
+## Documents
 
-| Folder | Holds |
+| For | Read |
 |---|---|
-| `src/sim`, `src/stats` | Models and statistics. No user interface, no dependencies |
-| `src/core` | Trails, storage, the three platform modes, evidence checks |
-| `src/content` | Everything written: structures, lessons, models, NeuroMap evidence |
-| `src/labs`, `src/ui` | The laboratories and shared parts |
-| `server` | FastAPI server and database migrations |
-| `scripts` | Asset building, backup and restore |
-| `src/home` | The homepage film and the opening animation |
-| `brand` | The logo as SVG and PNG |
-| `docs` | Architecture, validation, data, deployment, roadmap |
+| What works and what does not | [STATUS](docs/STATUS.md), [KNOWN_ISSUES](docs/KNOWN_ISSUES.md), [TEST_REPORT](docs/TEST_REPORT.md), [ROADMAP](docs/ROADMAP.md) |
+| Administrators | [ADMIN_GUIDE](docs/ADMIN_GUIDE.md), [ENVIRONMENT_VARIABLES](docs/ENVIRONMENT_VARIABLES.md) |
+| Teachers and scientists who write | [CONTENT_GUIDE](docs/CONTENT_GUIDE.md) |
+| Developers | [DEVELOPMENT](docs/DEVELOPMENT.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [API](docs/API.md), [DATABASE](docs/DATABASE.md), [DECISIONS](docs/DECISIONS.md), [CONTRIBUTING](CONTRIBUTING.md) |
+| Science | [SCIENTIFIC_VALIDATION](docs/SCIENTIFIC_VALIDATION.md), [EXPERT_REVIEW](docs/EXPERT_REVIEW.md), [DATA_AND_LICENCES](docs/DATA_AND_LICENCES.md) |
+| Safety | [SECURITY_REVIEW](docs/SECURITY_REVIEW.md) |
 
 ## Licences
 
-Code: Apache 2.0. Original content: CC BY 4.0. The Synaptik name and logo (`brand`, `src/ui/Logo.tsx`, `public/icons`) are not covered by these licences: please do not use them for another product. Data and models from others keep their own terms: see docs/DATA_AND_LICENCES.md.
+Code: Apache 2.0. Original content: CC BY 4.0. The Synaptik name and logo (`brand`, `src/ui/Logo.tsx`, `public/icons`) are not covered by these licences: please do not use them for another product. Data and models from others keep their own terms: see [DATA_AND_LICENCES](docs/DATA_AND_LICENCES.md) and [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES.md).

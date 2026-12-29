@@ -10,3 +10,4 @@ test-results/
 playwright-report/
 backups/
 scripts/work/*.obj
+.npm-installed
