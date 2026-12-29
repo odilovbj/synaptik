@@ -13,6 +13,12 @@
 
 - Four human neurons and the Global Burden of Disease values are for non-commercial use only. Ask the owners or remove them before any commercial use. DATA_AND_LICENCES.md names the files.
 
+**Accounts on the public website**
+
+- No e-mail is sent, so an address is not checked, and a lost recovery code cannot be replaced.
+- The free Supabase plan pauses after a quiet week and makes no backups. While it is paused, nobody can sign in. The rest of the site works.
+- The note about stored data was written by the developers. A lawyer has not read it, and has not said whether data about people in Uzbekistan may be kept in Germany. So accounts need an invitation.
+
 **Technical**
 
 - Never measured on a real phone or a low-cost Android device. Phone sizes were checked in a desktop browser.

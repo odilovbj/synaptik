@@ -5,10 +5,12 @@ Version 2.0.0, 29 December 2026. Linux, Node 22, Python 3.13, PostgreSQL 16, Chr
 | Tests | Result |
 |---|---|
 | Types, strict | No errors |
-| Unit: models, statistics, lessons, links, file formats | 247 of 247 |
+| Unit: models, statistics, lessons, links, file formats | 256 of 256 |
 | Server against a real PostgreSQL, with Brian 2.11.0 and NumPy 2.6.0 | 49 of 49 |
 | Browser: pages, trails, data, studies, traced neuron, EEG, hidden flaw, Claude mode | 17 of 17 |
 | Browser: journeys with server, database and e-mails written to a folder | 24 of 24 |
+| Browser: accounts on the public website, with a stand-in for Supabase | 8 of 8 |
+| Rules of the Supabase database, tried in the real one | 22 of 22 |
 | Browser: homepage | 6 of 6 |
 | Browser: menu, guide, Atlas | 5 of 5 |
 | Known holes in packages (`npm audit`, `pip-audit`) | None |

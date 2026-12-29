@@ -1,6 +1,6 @@
 import type { Item, Paper } from './types';
-/** Three places Synaptik can run, behind one interface. Nothing in the laboratories knows which one is in use. */
-export type Mode = 'claude' | 'server' | 'device';
+/** The places where Synaptik can run, behind one interface. Nothing in the laboratories knows which one is in use. */
+export type Mode = 'claude' | 'server' | 'device' | 'cloud';
 export interface Account { id: string; name: string; email?: string; role?: string; verified?: boolean; username?: string | null; avatar?: string | null; may?: string[]; prefs?: any; two_step?: boolean; since?: string }
 export interface Shared { id: string; owner: string; ownerId: string; title: string; at: string; json: string; mine: boolean; status?: string; note?: string | null; featured?: boolean; summary?: string; username?: string | null }
 export interface Backend { list(): Promise<Item[]>; put(i: Item): Promise<void>; del(id: string): Promise<void> }
@@ -63,4 +63,4 @@ let state: Platform = base; const subs = new Set<() => void>(); export const pla
 export const setPlatform = (p: Partial<Platform>) => { state = { ...state, ...p }; subs.forEach(f => f()); };
 export async function startPlatform() { if (typeof g.claude?.use === 'function') { setPlatform({ mode: 'claude' }); try { await claudePlatform(setPlatform); } catch { setPlatform({ ready: true }); } return; }
   if (/^https?:$/.test(location.protocol) && !/\.github\.io$/.test(location.hostname)) { /* GitHub Pages has no server */ const h = await timeout(fetch('./api/health').then(r => r.ok && /json/.test(r.headers.get('content-type') ?? '') ? r.json() : null), 4000, null); if (h?.service === 'synaptik') { try { await serverPlatform(setPlatform, h); return; } catch { /* fall back to this device */ } } }
-  setPlatform({ ready: true, literature: pubmedDirect }); }
+  const { startCloud } = await import('./cloud'); startCloud(); /* the public website: accounts without a server of its own */ setPlatform({ ready: true, literature: pubmedDirect }); }

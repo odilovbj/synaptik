@@ -79,4 +79,5 @@ Version 2.0.0. Each line was tried, not only built. “Tested” names a test th
 | Community, institutions, profiles, news, search, inbox | Working | Own server only |
 | Control center | Working | 14 sections |
 | Virus scan of uploads | Needs setup | Needs ClamAV. The connection was written but not tried with a real one |
-| Hosting with accounts | Needs setup | See DEPLOYMENT.md. The public site today is the static version |
+| Accounts on the public website, with an invitation: work on every device, recovery code, download, deletion | Working | Through Supabase, see `cloud/README.md`. No e-mail is sent. Projects, community, classes and certificates still need the full server |
+| Hosting of the full server | Needs setup | See DEPLOYMENT.md |

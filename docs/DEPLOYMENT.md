@@ -2,7 +2,7 @@
 
 | Way | Cost | Good for | Tested here |
 |---|---|---|---|
-| Static website (GitHub Pages) | Free | Everything except accounts, sharing, AI, large simulations | Yes, it is the current public site |
+| Static website (GitHub Pages) with accounts through Supabase | Free | Everything except sharing, community, AI, large simulations | Yes, it is the current public site. See `cloud/README.md` |
 | Your own computer (`start.bat`) | Free | Trying everything, teaching in one room | Yes, on Linux from a clean copy. On Windows not yet |
 | Render + Supabase | Free to start | A first version with accounts | Database made. The server was not run on Render yet |
 | Linux server with Docker | A small server, 2 GB of memory | A lasting public service | Files written, not run: Docker was not available here |
