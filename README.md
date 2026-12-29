@@ -50,7 +50,7 @@ Only the web app, without accounts: `npm install`, then `npm run dev`.
 
 | For | Read |
 |---|---|
-| What works and what does not | [STATUS](docs/STATUS.md), [KNOWN_ISSUES](docs/KNOWN_ISSUES.md), [TEST_REPORT](docs/TEST_REPORT.md), [ROADMAP](docs/ROADMAP.md) |
+| What works and what does not | [DELIVERY](docs/DELIVERY.md), [STATUS](docs/STATUS.md), [KNOWN_ISSUES](docs/KNOWN_ISSUES.md), [TEST_REPORT](docs/TEST_REPORT.md), [ROADMAP](docs/ROADMAP.md) |
 | Administrators | [ADMIN_GUIDE](docs/ADMIN_GUIDE.md), [ENVIRONMENT_VARIABLES](docs/ENVIRONMENT_VARIABLES.md) |
 | Teachers and scientists who write | [CONTENT_GUIDE](docs/CONTENT_GUIDE.md) |
 | Developers | [DEVELOPMENT](docs/DEVELOPMENT.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [API](docs/API.md), [DATABASE](docs/DATABASE.md), [DECISIONS](docs/DECISIONS.md), [CONTRIBUTING](CONTRIBUTING.md) |
