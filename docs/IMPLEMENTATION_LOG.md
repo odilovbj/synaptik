@@ -20,3 +20,9 @@
   - *Synapse.* The old drawing was not to scale. The new scene uses published sizes and the real molecules at the same scale.
   - *Channels.* Six structures from the Protein Data Bank. The program that places the membrane was checked by eye for all six: symmetric axis upright, outer parts outside.
   - *Guide.* It asks what a person wants to do, or who they are, and leads there.
+- **Version 2 (26 to 29 December 2026).** Two directives: finish the platform, and make learning the thread through everything.
+  - *Server.* Eight roles, two-step sign-in, e-mail links, projects, institutions, moderation, reviewed courses, dataset versions, files, jobs, sealed keys, chained audit log, control center.
+  - *Learning.* 46 lessons in 18 paths with exercises that explain mistakes, spaced review, a map of ideas, certificates, and links from every room back to a lesson.
+  - *Laboratories.* Molecule and treatment explorers, hypothesis explorer, three more models, large simulations, experiment builder, several predictors, repeat checks against outside programs, all evidence of NeuroMap in one table.
+  - *Faults that tests found.* The warning about uneven errors in regressions compared the rows in file order, not along the prediction. Two addresses in the app led nowhere. New people landed in an empty workspace and not at their learning plan. The restore script failed with a newer `pg_dump`. The Docker image lacked the control center. Each has a test or was tried again.
+

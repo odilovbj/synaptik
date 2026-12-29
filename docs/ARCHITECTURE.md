@@ -9,20 +9,26 @@
 | Account | The viewer's Claude account | E-mail and password | None |
 | Saved work | Private space per person in the page's database | PostgreSQL | IndexedDB in the browser |
 | Sharing | `gallery` documents, one per person | `shared_trails`, groups | Export a file |
-| Literature | The viewer's PubMed connector | Europe PMC through the server | PubMed directly |
-| AI | The viewer's own Claude usage, on a click | One key on the server, with limits | Off |
+| Papers | The viewer's PubMed connector | Through the server, with a cache | PubMed, Europe PMC, OpenAlex and Crossref directly |
+| Molecules and trials | Off, pages there cannot ask other sites | Directly from the browser | Directly from the browser |
+| Projects, community, courses, control center | Off | On | Off |
+| AI | The viewer's own Claude usage, on a click | One sealed key on the server, with limits | Off |
 
 If a place offers less, the feature says so and the rest keeps working.
 
-## Decisions that differ from the blueprint, and why
+## How the web app works
 
-- **Vite, not Next.js.** Nothing needs server rendering. A static build runs anywhere, including inside Claude and from the FastAPI server.
 - **One clock for all movement.** The homepage is one scroll-driven film in `src/home`. GSAP's ticker is the only loop: it moves the scroll (Lenis), then the timelines (ScrollTrigger), then draws the 3D world (React Three Fiber with `frameloop="never"`). Scroll changes the numbers in `show.ts`, and the 3D world only reads them. Motion handles opening and closing parts of the interface. When the person leaves the homepage, everything is removed. The laboratories still use View Transitions and CSS.
 - **Slow computers.** Few processor cores, small screens or the “light” preference give a smaller mesh, fewer fibres and fewer cells. If frames stay slow, the picture resolution drops in steps. The 3D world is not drawn while an opaque panel covers it.
 - **Less motion.** With reduced motion there is no smooth scroll, no pinning and no scrubbing: every scene stands still in its final state. Without 3D graphics, all text, charts, the trail and the map still work.
 - **SVG map, not MapLibre.** Fourteen regions need no tile server, and the map works with a weak connection.
 - **Own small models, not Brian 2 in the browser.** They start at once and give identical numbers on every device. Brian 2 and NEURON are used to check them.
-- **No PostGIS yet.** Borders are drawn, never queried.
+- **No PostGIS.** Borders are drawn, never queried.
+- **Addresses.** `#room-rest` in `src/core/router.ts`. A unit test follows every address in the code.
+- **Learning.** Lessons are data (`src/learn`). `Related.tsx` joins a structure, a model or an idea with its lessons, so every room leads back to learning. Progress is saved like other work.
+- **Outside databases.** Only `src/core/science.ts` asks them. Each answer is checked and turned into Synaptik's own types.
+
+The reasons for the large choices are in DECISIONS.md.
 
 ## Research Trail
 
@@ -36,9 +42,16 @@ AI is optional, starts only on a click, and is counted twice: by the person's ow
 
 ## Server
 
-FastAPI with PostgreSQL. Passwords use scrypt. Sessions are random tokens in an HttpOnly cookie, and only their hash is stored. Changing requests need a custom header, which blocks cross-site forgery. Group trails carry a revision number, so nobody overwrites another person's work without noticing. The interactive API description is at `/api/docs`.
+FastAPI with PostgreSQL. `core.py` holds what every part shares: the current person, permissions, limits, audit, settings, notifications. Each file in `routes` is one area. API.md and DATABASE.md are written from the running code.
 
-The evidence registry (`/api/evidence`) enforces the NeuroMap rules in the database: a national estimate cannot be attached to a region, a gap has no number, and two different people must check a record before it is published. It has no screen yet.
+- **Permissions.** Tables `roles`, `permissions` and `role_permissions`. A route names the permission it needs. The control center only shows what the server allows.
+- **Jobs.** Long work (Brian 2, e-mail, cleaning) is a row in `jobs`. A worker takes it, tries again after a failure and reports. It runs inside the server or in its own process.
+- **Reviewed content.** Texts and courses have revisions and states. Readers see the last published revision.
+- **Datasets.** A dataset has versions, a version has observations. A published version never changes.
+- **Shared work.** Projects carry a revision number. A save on an old revision is refused with the newer one, so nobody overwrites another person without noticing.
+- **Audit.** Each entry holds the hash of the one before.
+
+The control center is a separate small app (`admin.html`, `src/admin`). The server sends it only to people with a permission for it.
 
 ## Adding a country to NeuroMap
 

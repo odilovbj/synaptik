@@ -117,6 +117,21 @@ def test_suspend_reactivate_delete(app):
 
 
 # ---------- audit log ----------
+def test_deleted_people_leave_no_name_in_the_audit_log(app, pg):
+    ad = person(app, "superadmin"); c = person(app, name="Leaving Person")
+    seen = lambda: [e["who_name"] for e in ad.get("/api/admin/audit", params={"q": c.uid}).json()["entries"]]
+    assert c.post("/api/auth/login", json={"email": c.email, "password": PW}).status_code == 200 and "Leaving Person" in (seen() or ["Leaving Person"])
+    assert c.request("DELETE", "/api/auth/account", json={"password": PW}).status_code == 204 and set(seen()) == {"a person"}
+    with psycopg.connect(pg) as d: assert d.execute("select count(*) from audit_log where row_to_json(audit_log)::text like '%Leaving%'").fetchone()[0] == 0
+
+
+def test_one_address_cannot_flood_the_server(pg):
+    a = create_app(Settings(database_url=pg, secure_cookies=False, worker="off", requests_per_minute=5)); c = TestClient(a, headers=H)
+    codes = [c.get("/api/news").status_code for _ in range(12)]
+    assert 429 in codes and codes[0] != 429 and c.get("/api/health").status_code == 200
+    a.state.core.pool.close()
+
+
 def test_audit_log_cannot_be_changed_unseen(app, pg):
     ad = person(app, "superadmin"); assert ad.put("/api/admin/settings/site", json={"value": {"tagline": "One"}}).json()["tagline"] == "One"; e = ad.get("/api/admin/audit", params={"q": "setting:site"}).json()["entries"][0]; assert e["after"] == {"tagline": "One"} and "from" in e["request"]
     assert ad.get("/api/admin/audit/check").json()["ok"] is True

@@ -141,7 +141,8 @@ class Core:
     # ---------- audit log: each entry carries the fingerprint of the one before it ----------
     def audit(self, u: dict | None, action: str, target: str = "", before: Any = None, after: Any = None, result: str = "done", req: Request | None = None, c=None) -> None:
         r = {"path": req.url.path, "method": req.method, "from": hashlib.sha256((self.ip(req) + self.s.secret_key).encode()).hexdigest()[:12]} if req else {}
-        name = u["name"] if u else "the server"
+        # Entries can never be changed, so they hold the names of the team only. Other people are shown by their account while it exists.
+        name = (u["name"] if "admin.enter" in u.get("may", ()) else "a person") if u else "the server"
         row = json.loads(json.dumps([str(u["id"]) if u else None, name, action, target, before, after, result, r], default=str))
 
         def write(c):

@@ -16,9 +16,16 @@
 | Neurologists by region | National Statistics Committee of Uzbekistan, dataset 2.04.07.0086 | CC BY 4.0 | Rates calculated |
 | Population and circulatory diagnoses | stat.uz publications | Cite the source | Rates calculated |
 | Global Burden of Disease estimates | IHME, as reported in the cited papers | Non-commercial use only. **Remove or license these values before any commercial use** | None |
-| Paper records | Europe PMC | Facts; no abstracts are stored in this repository | None |
+| Paper records | Europe PMC, PubMed, OpenAlex (CC0), Crossref | Facts; no abstracts are stored in this repository | None |
+| Protein structures and facts, asked when a person searches | RCSB PDB (CC0), UniProt (CC BY 4.0) | As named. The page shows the source | Not stored |
+| Molecules, asked when a person searches | PubChem, US National Library of Medicine | Mostly free of restrictions; some records come from others with their own terms | Not stored |
+| Targets and medicines, asked when a person searches | Open Targets Platform | CC0 | Not stored |
+| Trials, asked when a person searches | ClinicalTrials.gov, US National Library of Medicine | Public. Name the source and the date | Not stored |
+| Outside reference results for “Repeat a result” | Calculated by us with SciPy, Brian 2 and NEURON (`scripts/challenges.py`) | CC BY 4.0 | |
 | Typeface | IBM Plex | SIL Open Font License 1.1 | None |
 
 Values that we could not trace to a method are not shown as values. The app lists them and says why.
 
 The files `public/data/cell-human-*.json` are **not** covered by the Apache License of this repository. They keep the terms in the table above.
+
+Terms can change. Read the page of each source again before a commercial use.

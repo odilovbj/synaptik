@@ -43,6 +43,17 @@ def create_app(s: Settings | None = None, http: httpx.Client | None = None) -> F
 
     app = FastAPI(title="Synaptik", version=VERSION, lifespan=life, docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json", description="Requests that change something need the header `X-Synaptik: 1`. Send `Idempotency-Key` with a request that creates something, and repeating it has no second effect.")
     app.state.core = core
+    seen: dict[str, int] = {}
+    minute = [0]
+
+    def too_many(who: str) -> bool:
+        """Counts requests of one address in the current minute, in memory only."""
+        now = int(time.monotonic() // 60)
+        if minute[0] != now:
+            minute[0] = now
+            seen.clear()
+        seen[who] = seen.get(who, 0) + 1
+        return 0 < s.requests_per_minute < seen[who]
 
     @app.middleware("http")
     async def guard(req: Request, call):
@@ -52,7 +63,10 @@ def create_app(s: Settings | None = None, http: httpx.Client | None = None) -> F
         def refuse(code: int, text: str) -> JSONResponse:
             return JSONResponse({"detail": text}, code)
         r: Response | None = None
-        if api:
+        if api and path != "/api/health" and too_many(core.ip(req)):
+            r = refuse(429, "Too many requests from your network. Wait a minute and try again.")
+            r.headers["Retry-After"] = "60"
+        if api and r is None:
             # A custom header cannot be sent by another site without permission, which stops cross-site request forgery.
             if req.method not in ("GET", "HEAD", "OPTIONS") and req.headers.get("x-synaptik") != "1":
                 r = refuse(403, "Missing request header.")

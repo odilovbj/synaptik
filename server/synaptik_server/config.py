@@ -30,6 +30,8 @@ class Settings:
     open_registration: bool = _flag("OPEN_REGISTRATION", True)
     admin_email: str = field(default_factory=lambda: os.environ.get("ADMIN_EMAIL", "").strip().lower())
     session_days: int = _int("SESSION_DAYS", 30)
+    # Requests that one address may send in a minute. A whole school can share one address, so this is high. 0 turns it off.
+    requests_per_minute: int = _int("REQUESTS_PER_MINUTE", 1800)
     # Seals secrets that an administrator saves in the control center, such as the AI key.
     secret_key: str = _secret("SECRET_KEY")
     # AI: the control center can set these too. A value saved there wins over the environment.

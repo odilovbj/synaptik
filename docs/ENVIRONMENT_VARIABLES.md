@@ -13,6 +13,7 @@ Nothing secret has a default. Values that the control center can also set win ov
 | `INSECURE_COOKIES` | only on localhost | `1` allows sign-in without https |
 | `OPEN_REGISTRATION` | no | `0` stops new accounts |
 | `SESSION_DAYS` | no | How long a sign-in lasts. 30 |
+| `REQUESTS_PER_MINUTE` | no | For one address. 1800, because a school can share one address. 0 turns it off |
 | `STATIC_DIR` | in the image: set | Folder of the built web app |
 | `HOST`, `PORT` | no | 127.0.0.1 and 8000 |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `SMTP_TLS` | for e-mail | `SMTP_TLS` is `starttls`, `ssl` or `none` |

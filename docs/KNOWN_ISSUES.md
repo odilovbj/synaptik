@@ -1,0 +1,24 @@
+# Known issues and limits
+
+**Science**
+
+- No outside expert has reviewed the lessons, descriptions, trail links or NeuroMap wording. See EXPERT_REVIEW.md.
+- The neuron models are simple. Every model page lists what is left out. One model neuron does not explain a disease.
+- Reaction times include delays of screen, keyboard and browser.
+- NeuroMap shows how little is published. It cannot say how common a disease is in a region without data.
+
+**Licences**
+
+- Four human neurons and the Global Burden of Disease values are for non-commercial use only. Ask the owners or remove them before any commercial use. DATA_AND_LICENCES.md names the files.
+
+**Technical**
+
+- Never measured on a real phone or a low-cost Android device. Phone sizes were checked in a desktop browser.
+- The speed of the 3D pages in version 2 was not measured again on a real laptop. Version 1.1 ran the homepage at 49 to 58 frames per second with Intel Iris Xe graphics.
+- `start.bat` was not tried on Windows.
+- Docker, Caddy and Render files were not run.
+- A free Render service sleeps. The first visitor waits.
+- Files are stored in the database. That is simple to back up and enough for thousands of small files, not for recordings of many gigabytes.
+- The server limits sign-in attempts in the database, so several copies of the server share the limits. The limit for all requests from one address is counted by each copy for itself.
+- Safari and Firefox were not tested by hand. The automatic tests use Chrome.
+- Inside Claude, molecule, trial and most literature searches are off, because pages there cannot ask other sites. PubMed works through the reader's own connection.

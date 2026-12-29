@@ -10,9 +10,15 @@
 | Network | Brian 2, 3 settings with 3 seeds each | Mean rates within 3% |
 | Spike-timing plasticity | Closed-form change for one pair | 12 decimals |
 | Associative memory | Theory: energy never rises; recall at low load, failure at high load | Agrees |
+| Adaptive neuron (AdEx) | SciPy | Spikes within 0.05 ms |
+| Cortical neuron types (Izhikevich) | SciPy | Spikes within 0.2 ms |
+| Two populations (Wilson-Cowan) | SciPy | 0.0001 |
+| Hodgkin-Huxley on the server | Brian 2 against the browser model | Agree within the tolerance in the test |
+| Multiple and logistic regression | statsmodels 0.15.0 | See `tests/unit/models.test.ts` |
+| Number perception | Simulated people with a known Weber fraction | The fitted value returns to the true one within the limits in `tests/unit/tasks.test.ts` |
 | Statistics (Welch, paired t, Mann-Whitney, Wilcoxon, ANOVA, Kruskal-Wallis, Pearson, Spearman, regression, chi-squared) | SciPy 1.18.1 | 8 decimals |
 
-Reference values are in `tests/fixtures`.
+Reference values are in `tests/fixtures`. The scripts that made them are `scripts/ref-*.py`. Everyone can repeat part of this in the app: Research, Repeat a result.
 
 ## Known limits
 
@@ -23,7 +29,7 @@ Reference values are in `tests/fixtures`.
 
 ## Not yet reviewed by experts
 
-Structure descriptions, lessons, circuit steps, trail links, NeuroMap wording and evidence choices. They were drafted from sources and general textbook knowledge. The app says so where it matters.
+Structure descriptions, lessons, circuit steps, trail links, NeuroMap wording and evidence choices. They were drafted from sources and general textbook knowledge. The app says so where it matters. EXPERT_REVIEW.md lists each part and who should check it.
 
 ## Source problems we found
 

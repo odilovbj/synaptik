@@ -1,25 +1,30 @@
 # Roadmap
 
-## Done in version 1.0
+In this order, because each step makes the next one safer.
 
-Atlas, Simulator, Discovery, Research, NeuroMap, Academy, Research Trails, accounts, groups, sharing, optional AI, server, tests.
+**First: before inviting people**
 
-## Next
+1. Read NeuroMap stroke and the first five lessons with one expert each.
+2. Put the version with accounts online: hosting, e-mail, a key for backups. DEPLOYMENT_CHECKLIST.md is the list.
+3. Write the privacy notice and terms with a lawyer in Uzbekistan.
+4. Measure speed on the founder's laptop and on a low-cost Android phone.
+5. Watch 5 to 8 students use it. Change what stops them.
 
-1. Expert review: an anatomist, a computational neuroscientist, an epidemiologist who knows Uzbekistan, a teacher.
-2. Try it with 5 to 8 students. Watch where they stop.
-3. Test on the founder's laptop and on a low-cost Android phone.
-4. Uzbek and Russian translations.
-5. A screen for the evidence registry, so that curators can add studies.
-6. Password reset by e-mail.
+**Then: make it useful to more people**
 
-## Later
+6. Uzbek and Russian, first the interface and the first path. A scientist checks the terms.
+7. Regional evidence for NeuroMap from people who know unpublished theses and registries.
+8. One class for one term with one teacher.
+9. Ask the Allen Institute and the other owners about commercial use, or replace the files.
 
-- Measured protein structures beside the channel models.
-- The traced CA1 neuron simulated with its branches.
-- More countries in Central Asia.
-- A public Reproducibility Arena.
+**Later**
 
-## Not planned without partners
+10. A traced neuron with its branches as a simulation.
+11. Another country in Central Asia.
+12. Large files in an object store.
+13. Two people editing at the same moment.
+14. An independent security test.
 
-Personal brain models and treatment hypotheses need clinical partners, ethics approval and strong evidence of use. Diagnosis is outside the purpose of Synaptik.
+**Not without partners**
+
+Personal brain models and treatment ideas for patients need clinical partners, ethics approval and strong evidence. Diagnosis is outside the purpose of Synaptik.
