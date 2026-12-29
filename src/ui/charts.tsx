@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { fmt } from '../stats/format';
 export function useWidth<T extends HTMLElement>(d = 640) { const r = useRef<T>(null), [w, s] = useState(d); useEffect(() => { if (!r.current) return; const o = new ResizeObserver(e => s(Math.max(240, Math.round(e[0].contentRect.width)))); o.observe(r.current); return () => o.disconnect(); }, []); return [r, w] as const; }
 export const ticks = (a: number, b: number, n = 5) => { if (!(b > a)) return [a]; const s = (b - a) / n, m = 10 ** Math.floor(Math.log10(s)), k = [1, 2, 2.5, 5, 10].find(x => x * m >= s)! * m, o: number[] = []; for (let v = Math.ceil(a / k - 1e-9) * k; v <= b + 1e-9 * k; v += k) o.push(Math.abs(v) < k * 1e-9 ? 0 : v); return o; };
-export const fmt = (v: number) => Math.abs(v) >= 10000 ? v.toLocaleString('en-GB', { maximumFractionDigits: 0 }) : String(Number(v.toPrecision(4)));
+export { fmt } from '../stats/format';
 export interface Series { x: ArrayLike<number>; y: ArrayLike<number>; name: string; colour: string; dash?: string; width?: number }
 interface Base { title: string; xl: string; yl: string; h?: number; xr?: [number, number]; yr?: [number, number] }
 /** Line chart for traces. The pointer or the arrow keys move a reading cursor; onCursor reports the x value. */

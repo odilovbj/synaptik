@@ -14,7 +14,7 @@ export function multiple(y: number[], X: number[][], names: string[]): Fit | nul
   const vif = X.map((x, j) => { const others = X.filter((_, q) => q !== j); if (!others.length) return 1; const fit = multiple(x, others, others.map((_, q) => 'x' + q)); return fit && fit.r2 < 0.999999 ? 1 / (1 - fit.r2) : 1000; });
   const warn: string[] = []; if (n < 10 * (k + 1)) warn.push(`Only ${n} rows for ${k} predictor${k === 1 ? '' : 's'}. A rule of thumb asks for at least ten rows per predictor; with fewer, the numbers below move a lot when one row changes.`);
   vif.forEach((v, j) => { if (v > 5) warn.push(`${names[j]} is largely explained by the other predictors (variance inflation ${v.toFixed(1)}). Their separate effects cannot be told apart.`); });
-  const half = res.slice(0, Math.floor(n / 2)).reduce((s, v) => s + v * v, 0) / Math.max(1, Math.floor(n / 2)), rest = res.slice(Math.floor(n / 2)).reduce((s, v) => s + v * v, 0) / Math.max(1, n - Math.floor(n / 2));
+  const by = fitted.map((v, i) => [v, res[i]]).sort((a, b) => a[0] - b[0]).map(x => x[1]), half = by.slice(0, Math.floor(n / 2)).reduce((s, v) => s + v * v, 0) / Math.max(1, Math.floor(n / 2)), rest = by.slice(Math.floor(n / 2)).reduce((s, v) => s + v * v, 0) / Math.max(1, n - Math.floor(n / 2));
   if (half > 0 && rest > 0 && (rest / half > 4 || half / rest > 4)) warn.push('The size of the errors changes across the data. A straight-line fit assumes it does not, so treat the p-values with care.');
   return { terms, n, r2, adj, f, fp: fsf(f, k, df), df: [k, df], sigma: Math.sqrt(s2), fitted, residuals: res, vif, warn }; }
 export interface Odds { name: string; b: number; se: number; z: number; p: number; or: number; ci: [number, number] }
